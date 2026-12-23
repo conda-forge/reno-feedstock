@@ -13,7 +13,7 @@ source:
   sha256: c15908829d7878c42d1f2e12b3572b1412b9fdf5d693ab7a4c0017bcaa6f3dfb
 
 build:
-  number: 0
+  number: 1
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
   python:
@@ -23,7 +23,7 @@ build:
 requirements:
   host:
     - python ${{ python_min }}.*
-    - pbr
+    - pbr >=6.1.1
     - pip
   run:
     - python >=${{ python_min }}
