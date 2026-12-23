@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: reno
-  version: "4.1.0"
+  version: "4.2.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,10 +10,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/reno-${{ version }}.tar.gz
-  sha256: f992f1fdbd16215ec9de47af08131d53a2830c9e78439eb563ce8d6a7f625370
+  sha256: c15908829d7878c42d1f2e12b3572b1412b9fdf5d693ab7a4c0017bcaa6f3dfb
 
 build:
-  number: 2
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
   python:
@@ -28,10 +28,8 @@ requirements:
   run:
     - python >=${{ python_min }}
     - pyyaml >=5.3.1
-    - dulwich >=0.15.0
+    - dulwich >=1.0.0
     - packaging >=20.4
-    - pbr
-
 tests:
   - python:
       imports:
